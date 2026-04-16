@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600&family=IM+Fell+English:ital,wght@0,400;1,400&family=Uncial+Antiqua&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&display=swap');
+@font-face {
+  font-family: 'HuiwenImproved';
+  src: local('Huiwen Mingchao'),
+       local('Huiwen-Mingchao'),
+       url('https://cdn.jsdelivr.net/gh/bosswnx/huiwenmincho-improved@master/HuiwenMincho.otf') format('opentype');
+  font-display: swap;
+}
+@import url('https://cdn.jsdelivr.net/gh/chawyehsu/huiwen-font/Huiwen-Mingchao.css');
+@import "tailwindcss";
+
+@layer base {
+  @media print {
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    body {
+      background: white !important;
+      color: black !important;
+    }
+
+    /* Hide UI elements */
+    header, 
+    footer,
+    .no-print,
+    button,
+    input,
+    textarea,
+    select,
+    [role="tablist"],
+    .fixed,
+    .absolute.top-4.right-4,
+    section:not(.print-content),
+    .bg-mtg-gold\/5,
+    .ornamental-divider {
+      display: none !important;
+    }
+
+    /* Reset layout for print */
+    .container {
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    /* NPC Card Styling for Print */
+    .npc-card-print {
+      background: white !important;
+      color: black !important;
+      border: 1px solid #333 !important;
+      box-shadow: none !important;
+      margin-bottom: 20px !important;
+      padding: 15px !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .npc-card-print * {
+      color: black !important;
+      text-shadow: none !important;
+    }
+
+    /* Stat Block Styling for Print */
+    .stat-block-print {
+      border: 1px solid #666 !important;
+      background: #f9f9f9 !important;
+      padding: 10px !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Portrait Prompt Styling for Print */
+    .prompt-box-print {
+      border: 1px dashed #999 !important;
+      background: #fff !important;
+      padding: 10px !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Ensure text is visible */
+    .text-mtg-parchment, .text-mtg-text-muted {
+      color: black !important;
+    }
+
+    .bg-black\/40, .bg-black\/60 {
+      background: transparent !important;
+      border: 1px solid #eee !important;
+    }
+  }
+}
+
+@theme {
+  --font-heading: "Cinzel Decorative", "HuiwenImproved", "Huiwen-Mingchao", serif;
+  --font-label: "Cinzel", "HuiwenImproved", "Huiwen-Mingchao", serif;
+  --font-body: "IM Fell English", "HuiwenImproved", "Huiwen-Mingchao", "Noto Serif TC", serif;
+  --font-badge: "Uncial Antiqua", "HuiwenImproved", "Huiwen-Mingchao", "Noto Serif TC", cursive;
+
+  --color-mtg-bg: #1a1410;
+  --color-mtg-surface: #251e17;
+  --color-mtg-parchment: #c9a96e;
+  --color-mtg-gold: #8b6914;
+  --color-mtg-gold-light: #d4a82a;
+  --color-mtg-text: #e8d5a3;
+  --color-mtg-text-muted: #9a8060;
+
+  --color-white-accent: #f5e6c8;
+  --color-blue-accent: #1a4a7a;
+  --color-black-accent: #2d1b4e;
+  --color-red-accent: #8b2020;
+  --color-green-accent: #1a4a2e;
+  --color-gold-accent: #c9921a;
+  --color-colorless-accent: #4a4a5a;
+}
+
+@layer base {
+  body {
+    @apply bg-mtg-bg text-mtg-text font-body min-h-screen relative overflow-x-hidden;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+  
+  /* Ensure Chinese/Japanese characters use Huiwen Mingchao globally with Noto Serif TC fallback */
+  :lang(zh), :lang(zh-Hant), :lang(zh-Hans), :lang(ja) {
+    font-family: "HuiwenImproved", "Huiwen-Mingchao", "Noto Serif TC", serif !important;
+  }
+
+  /* Exception for hero title and subtitle as requested */
+  header h1:lang(zh), header p.font-label:lang(zh) {
+    font-family: "Noto Serif TC", serif !important;
+  }
+  
+  /* Center the subtitle */
+  header p.font-label {
+    @apply text-center w-full;
+  }
+  
+  /* Global fallback for any CJK characters that might not be caught by :lang */
+  body {
+    font-family: "IM Fell English", "HuiwenImproved", "Huiwen-Mingchao", "Noto Serif TC", serif;
+  }
+
+  /* Apply fallback to labels and buttons specifically since they use font-label */
+  label, button, .tab-button, .font-label:not(header *) {
+    font-family: "Cinzel", "HuiwenImproved", "Huiwen-Mingchao", "Noto Serif TC", serif;
+  }
+}
+
+@layer components {
+  .ornamental-divider {
+    @apply flex items-center justify-center w-full my-6;
+  }
+  
+  .ornamental-divider::before,
+  .ornamental-divider::after {
+    content: "";
+    @apply flex-grow h-px bg-gradient-to-r from-transparent via-mtg-gold to-transparent;
+  }
+
+  .ornamental-divider::before {
+    @apply mr-4;
+  }
+
+  .ornamental-divider::after {
+    @apply ml-4;
+  }
+
+  .ornamental-divider .diamond {
+    @apply text-mtg-gold-light text-xs;
+  }
+
+  .parchment-container {
+    @apply bg-mtg-surface relative border-4 border-double border-mtg-gold p-8 rounded-sm shadow-2xl;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  .corner-ornament {
+    @apply absolute text-mtg-gold-light text-xl pointer-events-none;
+  }
+
+  .markdown-body {
+    @apply text-mtg-text leading-relaxed font-body text-lg whitespace-pre-wrap;
+  }
+  
+  .markdown-body h2 {
+    @apply font-heading text-2xl text-mtg-gold-light mb-6 mt-8 flex items-center gap-2;
+  }
+
+  .markdown-body p {
+    @apply mb-6 leading-relaxed;
+  }
+
+  .markdown-body strong {
+    @apply text-mtg-gold-light font-bold;
+  }
+
+  /* Force line breaks before bold headers to ensure readability */
+  .markdown-body p strong {
+    @apply block mt-4 first:mt-0;
+  }
+
+  .markdown-body blockquote {
+    @apply border-l-2 border-mtg-gold pl-4 py-1 italic text-mtg-text-muted mb-4;
+  }
+
+  .markdown-body ul {
+    @apply list-disc list-inside space-y-2 mb-4;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-mtg-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-mtg-gold rounded-none border-2 border-mtg-bg hover:bg-mtg-gold-light transition-colors;
+}
+
+@keyframes rotate-arcane {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.arcane-spinner {
+  animation: rotate-arcane 10s linear infinite;
+}
+
+/* New Styles */
+.tab-button {
+  @apply font-label text-sm uppercase tracking-widest py-3 px-6 transition-all border-b-2 border-transparent;
+}
+
+.tab-button.active {
+  @apply border-mtg-gold-light bg-mtg-gold/10 text-mtg-gold-light;
+}
+
+.tab-button:not(.active) {
+  @apply text-mtg-text-muted hover:text-mtg-text;
+}
+
+.vault-panel {
+  @apply bg-[#1a1108] border-4 border-double border-mtg-gold rounded-sm overflow-hidden mb-6;
+}
+
+.vault-row {
+  @apply flex items-center gap-3 p-3 border-b border-mtg-gold/20 hover:bg-mtg-gold/5 cursor-pointer transition-colors;
+}
+
+.warning-panel {
+  @apply bg-[#1c1408] border border-[#c8860a] p-6 rounded-sm mb-8 relative;
+}
+
+.warning-panel h2 {
+  @apply justify-center;
+}
+
+.upload-zone {
+  @apply border-2 border-dashed border-mtg-gold bg-mtg-bg p-8 rounded-sm text-center cursor-pointer hover:bg-mtg-gold/5 transition-all;
+}
+
+.upload-icon {
+  @apply text-3xl mb-2 block;
+}
+
+.file-banner {
+  @apply bg-mtg-gold/10 border border-mtg-gold p-4 rounded-sm flex items-center justify-between;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .tabs-container {
+    @apply flex-col;
+  }
+  .tab-button {
+    @apply w-full text-center;
+  }
+  .mobile-only {
+    display: block;
+  }
+  .desktop-only {
+    display: none;
+  }
+}
