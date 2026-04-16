@@ -3,15 +3,25 @@
 </div>
 
 ## Project Highlights
+
 ​🧠 AI-Driven Lore: Seamlessly blends Magic: The Gathering color philosophy with D&D 5e mechanics.
+
 ​🎨 Aesthetic Interface: Custom parchment UI designed to evoke an alchemical laboratory vibe.
-​💰 Smart Cost Control: Implements a "Free-to-BYOK" (Bring Your Own Key) transition to prevent billing spikes.
+​
+💰 Smart Cost Control: Implements a "Free-to-BYOK" (Bring Your Own Key) transition to prevent billing spikes.
+
 ​🛠️ 0% Human Coding: A showcase of advanced Prompt Engineering, where all logic and styling were co-created with Gemini.
+
 ​## How It Works
+
 ​The app processes user input through a complex system prompt that structures data into:
+
 ​Stats: Str, Dex, Con, Int, Wis, Cha, and CR.
-​Sanity System: Dynamic SAN values for cosmic horror settings.
+​
+Sanity System: Dynamic SAN values for cosmic horror settings.
+
 ​Roleplay Guide: Personality traits and interaction seeds for Game Masters.
+
 ​Visual DNA: Automated image generation prompts based on character traits.
 
 There might be plenty of bugs lurking around. Currently, I've run out of budget (and soul) to buy more tokens for further debugging. I'll get back to it when the alchemy stars align (or when I have money again).
